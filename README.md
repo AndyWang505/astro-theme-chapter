@@ -74,7 +74,7 @@ Everything you are expected to change lives in `src/config/` and `src/content/`:
 
 Set `url` in `site.ts` to your domain before you deploy: the sitemap, RSS feed, canonical links and `robots.txt` are built from it.
 
-The demo posts double as documentation. [Configuring Chapter](./src/content/blog/configuring-chapter.md) walks through every setting, and [Writing Long-Form Posts with Chapters](./src/content/blog/writing-long-form-posts.md) explains chapters, series and drafts. Delete them when you are ready.
+The demo posts double as documentation. [Configuring Chapter](./src/content/blog/configuring-chapter.md) walks through every setting, [Writing Long-Form Posts with Chapters](./src/content/blog/writing-long-form-posts.md) explains chapters, series and drafts, and the others cover [images](./src/content/blog/images-and-covers.md), [colours and fonts](./src/content/blog/customizing-the-design.md) and [deployment](./src/content/blog/deploying.md). Delete them when you are ready.
 
 ## Writing posts
 

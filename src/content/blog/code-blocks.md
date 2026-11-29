@@ -1,10 +1,11 @@
 ---
 title: 'Code Blocks, Line by Line'
 description: 'Titles, terminal frames, highlighted lines, diffs and collapsible sections: everything a code block in Chapter can do.'
-pubDate: 'October 12 2026'
+pubDate: 'June 12 2026'
+updatedDate: 'September 3 2026'
 heroImage: '/covers/code.svg'
 tags: ['Code-Blocks', 'Markdown']
-category: 'Guides'
+category: 'Writing'
 ---
 
 Code blocks are rendered by [Expressive Code](https://expressive-code.com/). They use the github-light theme in light mode and Tokyo Night in dark mode, so the code matches the rest of the page in both. Every block has a copy button and shows its language in the corner.

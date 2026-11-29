@@ -17,13 +17,6 @@
     @apply mr-4!;
 }
 
-/* Add cursor pointer for images that can be zoomed */
-.prose img,
-.markdown-content img,
-article img {
-    @apply cursor-zoom-in;
-}
-
 /* PhotoSwipe overlay styling */
 .pswp {
     z-index: 9999;

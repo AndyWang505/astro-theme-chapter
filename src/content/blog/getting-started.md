@@ -2,6 +2,7 @@
 title: 'Getting Started with Chapter'
 description: 'Create a blog from the template, run it locally and publish your first post.'
 pubDate: 'November 1 2026'
+heroImage: '/covers/chapters.svg'
 tags: ['Getting-Started', 'Astro']
 category: 'Guides'
 ---
@@ -45,8 +46,8 @@ Posts are Markdown files in `src/content/blog/`. The file name becomes the URL, 
 title: 'Hello, world'
 description: 'One or two sentences shown in lists and link previews.'
 pubDate: 'December 1 2026'
-tags: ['Writing']
-category: 'Notes'
+tags: ['Markdown']
+category: 'Writing'
 ---
 
 The first paragraph is the lead.

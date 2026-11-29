@@ -43,7 +43,7 @@ Each post has one category and one to three tags.
 
 - **Categories** are the broad sections of the blog. They are listed in `ARCHIVE_THEMES`, which also colours the yearly chart on the archive page.
 - **Tags** are listed in `ALLOWED_TAGS`. Add a tag there before using it.
-- **Series** are tags listed in `SITE_SERIES`. Posts sharing a series tag are shown as "Part 1, Part 2…" on the home page and on each post.
+- **Series** are tags listed in `SITE_SERIES`. Posts sharing a series tag are numbered "Part 1, Part 2…" by publish date.
 
 ## Banner and footer
 

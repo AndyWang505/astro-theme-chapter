@@ -64,20 +64,15 @@ export const FOOTER: {
  */
 export const ARCHIVE_THEMES: readonly { name: string; tags?: readonly string[]; categories?: readonly string[] }[] = [
   { name: 'Guides', categories: ['Guides'] },
-  { name: 'Frontend', categories: ['Frontend'] },
-  { name: 'Backend', categories: ['Backend'] },
-  { name: 'Architecture', categories: ['Architecture'] },
-  { name: 'Notes', categories: ['Notes'] },
+  { name: 'Writing', categories: ['Writing'] },
+  { name: 'Customization', categories: ['Customization'] },
 ];
 
 /** Tags treated as article series, in priority order. */
-export const SITE_SERIES: readonly string[] = ['REST-API', 'Getting-Started'];
+export const SITE_SERIES: readonly string[] = ['Getting-Started'];
 
 /** Every tag a post may use. Add a tag here before using it in a post; a test enforces this. */
 export const ALLOWED_TAGS = {
-  tech: ['JavaScript', 'TypeScript', 'Node.js', 'CSS', 'Astro', 'Markdown', 'HTTP', 'SQL'],
-  topic: [
-    'Getting-Started', 'REST-API', 'Writing', 'Typography', 'CJK', 'Code-Blocks', 'Math',
-    'Layout', 'Testing', 'API-Design', 'Error-Handling', 'Modularity', 'Retro',
-  ],
+  tech: ['Astro', 'Markdown', 'CSS', 'TypeScript'],
+  topic: ['Getting-Started', 'Code-Blocks', 'Math', 'Images', 'Design-Tokens', 'CJK', 'i18n', 'Deployment', 'Drafts'],
 } as const;

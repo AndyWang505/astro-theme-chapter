@@ -88,7 +88,7 @@ export const LOCALE = {
 
 日期會跟著變成「2026年11月1日」。
 
-示範文章同時也是使用說明：[Configuring Chapter](./src/content/blog/configuring-chapter.md) 逐一說明每個設定，[Writing Long-Form Posts with Chapters](./src/content/blog/writing-long-form-posts.md) 說明章節、系列和草稿，[中英混排的技術文章怎麼寫](./src/content/blog/cjk-typography.md) 是中文排版的範例。準備好之後刪掉即可。
+示範文章同時也是使用說明：[Configuring Chapter](./src/content/blog/configuring-chapter.md) 逐一說明每個設定，[Writing Long-Form Posts with Chapters](./src/content/blog/writing-long-form-posts.md) 說明章節、系列和草稿，[用中文寫部落格](./src/content/blog/chinese-interface.md) 說明怎麼把介面改成中文，本身也是中文排版的範例。準備好之後刪掉即可。
 
 ## 寫文章
 

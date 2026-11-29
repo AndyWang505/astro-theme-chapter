@@ -3,8 +3,8 @@ title: 'Writing Long-Form Posts with Chapters'
 description: 'How Chapter turns headings into numbered chapters, tracks reading progress and links a series together, and how to write posts that make the most of it.'
 pubDate: 'November 15 2026'
 heroImage: '/covers/layout.svg'
-tags: ['Getting-Started', 'Writing']
-category: 'Guides'
+tags: ['Getting-Started', 'Markdown']
+category: 'Writing'
 ---
 
 A technical post is closer to a short book than to a status update. Readers skim the outline first, jump to the part they need, and come back later to find one detail. Chapter is built around that: the headings of a post are its outline, and the outline stays next to the text while you read.

@@ -2,8 +2,8 @@
 title: 'This Post Is a Draft'
 description: 'An example of a draft: it appears while you run pnpm dev and is left out of pnpm build.'
 pubDate: 'November 20 2026'
-tags: ['Writing']
-category: 'Notes'
+tags: ['Drafts']
+category: 'Writing'
 isDraft: true
 ---
 

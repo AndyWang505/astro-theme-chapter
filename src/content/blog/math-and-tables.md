@@ -1,9 +1,9 @@
 ---
 title: 'Math, Tables and Quotes'
 description: 'Inline and display math with MathJax, wide tables that scroll, footnotes, task lists and quotes.'
-pubDate: 'September 20 2026'
+pubDate: 'March 20 2026'
 tags: ['Math', 'Markdown']
-category: 'Guides'
+category: 'Writing'
 ---
 
 Technical writing is more than prose and code. This post shows the other building blocks Markdown gives you in Chapter.
