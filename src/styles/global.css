@@ -1,6 +1,18 @@
 /*
  * Global base styles for the v2 layout. Uses semantic tokens only.
  */
+/*
+ * Curly quotes from a Latin system font. CJK fonts draw ‘ ’ “ ” full-width, so where a CJK font
+ * renders Latin text (e.g. Noto Sans TC on Windows) "it’s" would show a wide gap after the
+ * apostrophe. Listed in --font-sans before the CJK fonts; Apple system fonts come first anyway.
+ */
+@font-face {
+  font-family: 'Latin Quotes';
+  src: local('Segoe UI'), local('SegoeUI'), local('Helvetica Neue'), local('Roboto'), local('Arial'),
+    local('ArialMT'), local('Liberation Sans'), local('DejaVu Sans');
+  unicode-range: U+2018-2019, U+201C-201D;
+}
+
 /* Element resets sit in the base layer so Tailwind utilities (utilities layer) override them. */
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }

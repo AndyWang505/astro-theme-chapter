@@ -63,18 +63,21 @@ export const FOOTER: {
  * Order is also the chart's colour slot order (keep it; it is part of the colour-blind safety).
  */
 export const ARCHIVE_THEMES: readonly { name: string; tags?: readonly string[]; categories?: readonly string[] }[] = [
+  { name: 'Guides', categories: ['Guides'] },
   { name: 'Frontend', categories: ['Frontend'] },
   { name: 'Backend', categories: ['Backend'] },
   { name: 'Architecture', categories: ['Architecture'] },
-  { name: 'Tooling', categories: ['Tooling'] },
-  { name: 'Career', categories: ['Career'] },
+  { name: 'Notes', categories: ['Notes'] },
 ];
 
 /** Tags treated as article series, in priority order. */
-export const SITE_SERIES: readonly string[] = ['Getting-Started'];
+export const SITE_SERIES: readonly string[] = ['REST-API', 'Getting-Started'];
 
 /** Every tag a post may use. Add a tag here before using it in a post; a test enforces this. */
 export const ALLOWED_TAGS = {
-  tech: ['JavaScript', 'TypeScript', 'React', 'CSS', 'Astro', 'Git'],
-  topic: ['Getting-Started', 'Writing', 'Performance', 'Testing', 'Architecture'],
+  tech: ['JavaScript', 'TypeScript', 'Node.js', 'CSS', 'Astro', 'Markdown', 'HTTP', 'SQL'],
+  topic: [
+    'Getting-Started', 'REST-API', 'Writing', 'Typography', 'CJK', 'Code-Blocks', 'Math',
+    'Layout', 'Testing', 'API-Design', 'Error-Handling', 'Modularity', 'Retro',
+  ],
 } as const;

@@ -11,6 +11,10 @@
   counter-reset: chapter;
   overflow-wrap: break-word;
 }
+/* Pages that are not articles (about) keep the prose styles without chapter numbers. */
+.article-prose[data-unnumbered] h2::before {
+  content: none;
+}
 .article-prose > :first-child {
   margin-top: 0;
 }

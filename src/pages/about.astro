@@ -1,9 +1,19 @@
 ---
+/**
+ * About page: author header (AUTHOR in config/site.ts), your text (src/content/about.md),
+ * then sections generated from your posts and settings: topics and the site colophon.
+ */
 import Layout from '../layouts/Layout.astro';
 import NavRail from '../components/rail/NavRail.astro';
 import HomeRightRail from '../components/rail/HomeRightRail.astro';
 import Icon from '../components/ui/Icon.astro';
-import { AUTHOR } from '../config/site';
+import Chip from '../components/ui/Chip.astro';
+import SectionLabel from '../components/ui/SectionLabel.astro';
+import '../styles/article-prose.css';
+import { Content } from '../content/about.md';
+import { AUTHOR, FOOTER } from '../config/site';
+import { UI } from '../config/ui';
+import { getCategoryCounts, getSortedPosts, getYearCounts } from '../lib/posts';
 
 const links = (
   [
@@ -14,14 +24,12 @@ const links = (
   ] as const
 ).filter((l) => l.href);
 
-// Replace with your own milestones, or delete the "About this blog" section.
-const history = [
-  { when: '2025', what: 'Started writing notes on the things I build and learn.' },
-  { when: '2026', what: 'Moved the blog to Astro with the Chapter theme.' },
-];
+const [categories, posts, years] = await Promise.all([getCategoryCounts(), getSortedPosts(), getYearCounts()]);
+const firstYear = years.length ? Math.min(...years.map((y) => y.year)) : undefined;
+const linkClass = 'text-accent hover:underline';
 ---
 
-<Layout variant="list" current="about" title="About">
+<Layout variant="list" current="about" title={UI.about.title}>
   <NavRail slot="left" />
   <article class="px-4 pb-14 lg:px-12">
     <div class="mx-auto max-w-measure">
@@ -29,7 +37,7 @@ const history = [
         <div class="flex items-center gap-5">
           <img
             src={AUTHOR.avatar}
-            alt={`${AUTHOR.name} avatar`}
+            alt={UI.author.avatarAlt(AUTHOR.name)}
             width="88"
             height="88"
             class="h-20 w-20 shrink-0 rounded-full object-cover lg:h-[88px] lg:w-[88px]"
@@ -55,76 +63,54 @@ const history = [
             ))
           }
         </ul>
-        <p class="m-0 mt-6 text-prose leading-relaxed text-fg-body">
-          {AUTHOR.bio} Edit <code>src/pages/about.astro</code> to tell readers who you are and what you write about.
-        </p>
-        <p class="m-0 mt-5 rounded-lg bg-bg-subtle px-5 py-4 text-base font-medium leading-relaxed text-fg">
-          A highlighted line for the one thing you want readers to remember.
-        </p>
       </header>
+    </div>
 
-      <section class="mt-12 border-t border-line-muted pt-10">
-        <h2 class="m-0 mb-6 text-xl font-bold tracking-tight text-fg">About this blog</h2>
-        <ol class="history">
+    <div class="article-prose" data-unnumbered>
+      <Content />
+    </div>
+
+    <div class="mx-auto max-w-measure">
+      {
+        categories.length > 0 && (
+          <section class="mt-10 border-t border-line-muted pt-8">
+            <SectionLabel as="h2" text={UI.about.topics}>
+              {firstYear && (
+                <span slot="after" class="text-xs tabular-nums text-fg-muted">
+                  {UI.about.stats(posts.length, firstYear)}
+                </span>
+              )}
+            </SectionLabel>
+            <div class="flex flex-wrap gap-2">
+              {categories.map((c) => <Chip href={c.href} label={c.name} count={c.count} />)}
+            </div>
+          </section>
+        )
+      }
+
+      <section class="mt-10 border-t border-line-muted pt-8">
+        <SectionLabel as="h2" text={UI.about.colophon} />
+        <ul class="m-0 list-none space-y-2 p-0 text-sm leading-relaxed text-fg-body">
+          <li>
+            {UI.about.builtWith}{' '}
+            <a href="https://astro.build" target="_blank" rel="noopener" class={linkClass}>Astro</a> &amp;{' '}
+            <a href="https://github.com/AndyWang505/astro-theme-chapter" target="_blank" rel="noopener" class={linkClass}>Chapter</a>.
+          </li>
           {
-            history.map((h) => (
-              <li class="stop">
-                <p class="when">{h.when}</p>
-                <p class="what">{h.what}</p>
+            FOOTER.license && (
+              <li>
+                {UI.about.license}{' '}
+                <a href={FOOTER.license.url} target="_blank" rel="noopener license" class={linkClass}>{FOOTER.license.name}</a>.
               </li>
-            ))
+            )
           }
-        </ol>
+          <li>
+            {UI.about.feed}{' '}
+            <a href={AUTHOR.links.rss} class={linkClass}>{UI.about.feedLink}</a>.
+          </li>
+        </ul>
       </section>
     </div>
   </article>
   <HomeRightRail slot="right" />
 </Layout>
-
-<style>
-  /* Blog history: dots on a vertical line, matching the archive tree. */
-  .history {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .stop {
-    position: relative;
-    padding: 0 0 var(--space-7) var(--space-7);
-  }
-  .stop::before {
-    content: '';
-    position: absolute;
-    left: 5px;
-    top: 14px;
-    bottom: -6px;
-    border-left: 1px solid var(--color-border-default);
-  }
-  .stop:last-child::before {
-    display: none;
-  }
-  .stop::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 5px;
-    width: 11px;
-    height: 11px;
-    border: 2px solid var(--color-accent);
-    border-radius: var(--radius-full);
-    background: var(--color-bg-default);
-  }
-  .when {
-    margin: 0;
-    font-size: var(--text-sm);
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    color: var(--color-fg-default);
-  }
-  .what {
-    margin: var(--space-2) 0 0;
-    font-size: var(--text-base);
-    line-height: var(--leading-relaxed);
-    color: var(--color-fg-body);
-  }
-</style>

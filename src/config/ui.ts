@@ -121,6 +121,16 @@ export const UI = {
     /** Month label in the timeline gutter (1–12). */
     month: (m: number) => new Date(2000, m - 1, 1).toLocaleString(LOCALE.dates, { month: 'short' }),
   },
+  about: {
+    title: 'About',
+    topics: 'Topics',
+    stats: (posts: number, since: number) => `${posts === 1 ? '1 post' : `${posts} posts`} since ${since}`,
+    colophon: 'About this site',
+    builtWith: 'Built with',
+    license: 'Posts are licensed under',
+    feed: 'Follow new posts with the',
+    feedLink: 'RSS feed',
+  },
   search: {
     open: 'Search posts',
     placeholder: 'Search posts, categories or tags…',
