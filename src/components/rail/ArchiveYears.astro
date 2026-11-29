@@ -4,12 +4,13 @@
  */
 import SectionLabel from '../ui/SectionLabel.astro';
 import { getYearCounts } from '../../lib/posts';
+import { UI } from '../../config/ui';
 
 const years = await getYearCounts();
 ---
 
 <section>
-  <SectionLabel as="h2" text="歸檔" />
+  <SectionLabel as="h2" text={UI.rail.archive} />
   {
     years.map(({ year, count }) => (
       <a
@@ -17,7 +18,7 @@ const years = await getYearCounts();
         class="flex min-h-10 items-center justify-between border-t border-line-muted text-sm tabular-nums text-fg transition-colors duration-fast hover:text-accent aria-[current=true]:font-semibold aria-[current=true]:text-accent"
       >
         {year}
-        <span class="text-fg-muted">{count} 篇</span>
+        <span class="text-fg-muted">{UI.count.posts(count)}</span>
       </a>
     ))
   }

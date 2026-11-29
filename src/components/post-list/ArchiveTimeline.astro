@@ -8,6 +8,7 @@
  */
 import { getImage } from 'astro:assets';
 import type { Post } from '../../lib/posts';
+import { UI } from '../../config/ui';
 
 interface Props {
   groups: { year: number; count: number; posts: Post[] }[];
@@ -40,7 +41,7 @@ const first = groups[0]?.posts[0];
 ---
 
 <div class="timeline" data-archive>
-  <aside class="reader" aria-label="文章預覽" data-archive-reader>
+  <aside class="reader" aria-label={UI.archive.preview} data-archive-reader>
     <a class="reader-card" href={first?.url} data-reader-link>
       <img
         class="reader-cover"
@@ -51,10 +52,10 @@ const first = groups[0]?.posts[0];
         hidden={!(first && peekCovers.get(first.slug))}
         data-reader-img
       />
-      <p class="reader-meta" data-reader-meta>{first && `${first.category} · ${first.dateText} · ${first.readingMinutes} 分鐘`}</p>
+      <p class="reader-meta" data-reader-meta>{first && `${first.category} · ${first.dateText} · ${UI.count.minutes(first.readingMinutes)}`}</p>
       <p class="reader-title" data-reader-title>{first?.title}</p>
       <p class="reader-desc" data-reader-desc>{first?.description}</p>
-      <span class="reader-go">閱讀文章 ›</span>
+      <span class="reader-go">{UI.archive.readPost}</span>
     </a>
   </aside>
   <div class="years">
@@ -63,7 +64,7 @@ const first = groups[0]?.posts[0];
       <section class="year" aria-labelledby={`y${year.year}`}>
         <h2 id={`y${year.year}`} class="year-head">
           <span class="year-num">{year.year}</span>
-          <span class="count">{year.count} 篇</span>
+          <span class="count">{UI.count.posts(year.count)}</span>
         </h2>
         <ol class="rows">
           {year.rows.map(({ post, month, firstOfMonth }) => (
@@ -72,14 +73,14 @@ const first = groups[0]?.posts[0];
               id={firstOfMonth ? `m${year.year}-${month}` : undefined}
               data-archive-row
             >
-              <span class="month">{firstOfMonth && `${Number(month)} 月`}</span>
+              <span class="month">{firstOfMonth && UI.archive.month(Number(month))}</span>
               <span class="dot" aria-hidden="true" />
               <a
                 href={post.url}
                 class="entry"
                 data-peek-title={post.title}
                 data-peek-desc={post.description}
-                data-peek-meta={`${post.category} · ${post.dateText} · ${post.readingMinutes} 分鐘`}
+                data-peek-meta={`${post.category} · ${post.dateText} · ${UI.count.minutes(post.readingMinutes)}`}
                 data-peek-cover={peekCovers.get(post.slug)}
               >
                 <time datetime={post.isoDate} class="date">

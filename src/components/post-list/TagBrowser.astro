@@ -6,23 +6,24 @@
 import Chip from '../ui/Chip.astro';
 import SectionLabel from '../ui/SectionLabel.astro';
 import { getTagCounts } from '../../lib/posts';
+import { UI } from '../../config/ui';
 
 /** Already sorted by post count, then name (posts-core countBy). */
 const tags = await getTagCounts();
 const groups = [
-  { title: '常用', items: tags.filter((t) => t.count >= 2) },
-  { title: '其他', items: tags.filter((t) => t.count < 2) },
+  { title: UI.tags.frequent, items: tags.filter((t) => t.count >= 2) },
+  { title: UI.tags.other, items: tags.filter((t) => t.count < 2) },
 ].filter((g) => g.items.length > 0);
 ---
 
 <div data-tag-browser>
   <label class="mt-5 flex h-11 items-center gap-2 rounded-full bg-bg-muted px-4 text-sm text-fg-muted focus-within:ring-2 focus-within:ring-accent">
-    <span class="sr-only">篩選標籤</span>
+    <span class="sr-only">{UI.tags.filter}</span>
     <input
       type="search"
-      placeholder="篩選標籤…"
+      placeholder={UI.tags.filterPlaceholder}
       autocomplete="off"
-      class="h-full min-w-0 flex-1 border-0 bg-transparent text-fg outline-none placeholder:text-fg-muted"
+      class="h-full min-w-0 flex-1 border-0 bg-transparent text-fg outline-hidden placeholder:text-fg-muted"
       data-tag-filter
     />
   </label>
@@ -40,5 +41,5 @@ const groups = [
       </section>
     ))
   }
-  <p class="m-0 mt-7 hidden text-sm text-fg-muted" data-tag-empty>找不到符合的標籤。</p>
+  <p class="m-0 mt-7 hidden text-sm text-fg-muted" data-tag-empty>{UI.tags.noMatch}</p>
 </div>

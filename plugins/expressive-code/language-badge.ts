@@ -1,5 +1,5 @@
 /**
- * 簡化版語言標籤插件 - 只支援自動判斷
+ * Language badge plugin: shows the code block language, detected automatically.
  * Based on the discussion at https://github.com/expressive-code/expressive-code/issues/153#issuecomment-2282218684
  */
 import { definePlugin } from "@expressive-code/core";
@@ -27,7 +27,7 @@ export function pluginLanguageBadge() {
         opacity: 0;
       }
       
-      /* 程式語言預設顯示標籤（除了有標題的） */
+      /* Show the badge on code blocks (not on blocks with a title) */
       .frame[data-language]:not(.has-title) {
         @media (hover: none) {
           & [data-language]::before {
@@ -48,7 +48,7 @@ export function pluginLanguageBadge() {
         }
       }
       
-      /* 終端機語言隱藏標籤 */
+      /* Hide the badge on terminal blocks */
       .frame[data-language="bash"],
       .frame[data-language="sh"],
       .frame[data-language="shell"],

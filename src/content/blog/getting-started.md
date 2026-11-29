@@ -1,38 +1,68 @@
 ---
 title: 'Getting Started with Chapter'
-description: 'Install the theme, make it yours in one config file, and publish your first post.'
+description: 'Create a blog from the template, run it locally and publish your first post.'
 pubDate: 'November 1 2026'
+heroImage: '/covers/chapters.svg'
 tags: ['Getting-Started', 'Astro']
-category: 'Tooling'
+category: 'Guides'
 ---
 
-Chapter is built for long-form technical writing. This post walks through setup; every `##` heading below becomes a numbered chapter in the table of contents.
+Chapter is an Astro theme for long-form technical writing. This series walks through it from an empty folder to a published site. Every `##` heading in a post becomes a numbered chapter in the table of contents on the right; this post has four.
 
-## Install
+## Create the project
+
+You need Node.js 22.23.4 or later. Create a project from the template:
+
+```sh
+npm create astro@latest -- --template AndyWang505/astro-theme-chapter
+```
+
+Or with pnpm:
 
 ```sh
 pnpm create astro@latest --template AndyWang505/astro-theme-chapter
-cd my-blog
-pnpm dev
 ```
 
-## Configure
+You can also open the repository on GitHub and press **Use this template**.
 
-Everything about you lives in `src/config/site.ts`: the site title, URL, author block and social links. Leave a link empty to hide it.
+## Run it locally
 
-```ts title="src/config/site.ts"
-export const SITE_CONFIG = {
-  title: 'My Blog',
-  description: 'Notes on the things I build.',
-  author: 'Your Name',
-  url: 'https://example.com',
-} as const;
+```shellsession
+$ cd my-blog
+$ pnpm install
+$ pnpm dev
+  astro  v7.4.13 ready in 812 ms
+  Local    http://localhost:4321/
 ```
 
-## Write
+Open the address in a browser. Pages reload as you edit files.
 
-Add Markdown files to `src/content/blog/`. Each post needs a title, description, publish date, one category and one to three tags.
+## Add your first post
 
-## Deploy
+Posts are Markdown files in `src/content/blog/`. The file name becomes the URL, so `hello-world.md` is served at `/post/hello-world/`.
 
-Run `pnpm build` and upload `dist/` to any static host.
+```md title="src/content/blog/hello-world.md"
+---
+title: 'Hello, world'
+description: 'One or two sentences shown in lists and link previews.'
+pubDate: 'December 1 2026'
+tags: ['Markdown']
+category: 'Writing'
+---
+
+The first paragraph is the lead.
+
+## First chapter
+
+Text.
+```
+
+Every post needs a category and one to three tags. Both must be listed in `src/config/site.ts`; a test checks this so typos do not create one-off tags. The [next post](/post/configuring-chapter/) covers that file.
+
+## Build and deploy
+
+```sh
+pnpm build
+```
+
+The site is written to `dist/` as static files. Upload it to any static host, or connect the repository to Vercel, Netlify or Cloudflare Pages and set the build command to `pnpm build`.

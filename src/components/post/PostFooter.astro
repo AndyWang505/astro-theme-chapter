@@ -3,6 +3,8 @@
  * Article footer: licence, previous/next (by publish date) and related posts.
  */
 import { Image } from 'astro:assets';
+import { FOOTER } from '../../config/site';
+import { UI } from '../../config/ui';
 import type { Post } from '../../lib/posts';
 
 interface Props {
@@ -15,18 +17,22 @@ const { prev, next, related } = Astro.props;
 ---
 
 <footer class="mx-auto max-w-measure pb-14 pt-4">
-  <p class="m-0 mb-6 text-xs text-fg-muted">
-    本文採用
-    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license" class="text-fg hover:underline">CC BY-SA 4.0</a>
-    授權，轉載請註明出處。
-  </p>
+  {
+    FOOTER.license && (
+      <p class="m-0 mb-6 text-xs text-fg-muted">
+        {UI.post.licensePrefix}{' '}
+        <a href={FOOTER.license.url} target="_blank" rel="noopener license" class="text-fg hover:underline">{FOOTER.license.name}</a>
+        {UI.post.licenseSuffix}
+      </p>
+    )
+  }
 
   {
     (prev || next) && (
-      <nav aria-label="上一篇與下一篇" class="pn border-y border-line">
+      <nav aria-label={UI.post.prevNext} class="pn border-y border-line">
         {prev ? (
           <a href={prev.url} class="pn-prev group block py-4">
-            <small class="block text-xs text-fg-muted">‹ 上一篇</small>
+            <small class="block text-xs text-fg-muted">{UI.post.prev}</small>
             <span class="mt-1 block font-semibold text-fg group-hover:text-accent">{prev.title}</span>
           </a>
         ) : (
@@ -34,7 +40,7 @@ const { prev, next, related } = Astro.props;
         )}
         {next && (
           <a href={next.url} class="pn-next group block py-4">
-            <small class="block text-xs text-fg-muted">下一篇 ›</small>
+            <small class="block text-xs text-fg-muted">{UI.post.next}</small>
             <span class="mt-1 block font-semibold text-fg group-hover:text-accent">{next.title}</span>
           </a>
         )}
@@ -44,8 +50,8 @@ const { prev, next, related } = Astro.props;
 
   {
     related.length > 0 && (
-      <section aria-label="延伸閱讀">
-        <h2 class="m-0 mb-1 mt-9 text-sm font-semibold text-fg">延伸閱讀</h2>
+      <section aria-label={UI.post.related}>
+        <h2 class="m-0 mb-1 mt-9 text-sm font-semibold text-fg">{UI.post.related}</h2>
         {related.map((p) => (
           <a href={p.url} class="group flex items-center gap-3.5 border-b border-line-muted py-3">
             {p.cover && (

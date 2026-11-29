@@ -15,8 +15,8 @@ import {
 
 function entry(slug: string, date: string, extra: Partial<PostSource['data']> = {}): PostSource {
   return {
-    slug,
-    body: '測試內容',
+    id: slug,
+    body: 'Test content',
     data: {
       title: slug,
       description: `${slug} desc`,
@@ -36,7 +36,7 @@ describe('toPost', () => {
     expect(p.categoryHref).toBe('/archive/category/Development/');
     expect(p.tags).toEqual(['X-Driven', 'Test']);
     expect(p.dateText).toBe('2025.08.07');
-    expect(p.longDate).toBe('2025 年 8 月 7 日');
+    expect(p.longDate).toBe('August 7, 2025');
     expect(p.cover).toBeUndefined();
     expect(p.readingMinutes).toBeGreaterThanOrEqual(1);
   });
@@ -47,10 +47,11 @@ describe('toPost', () => {
 });
 
 describe('dates', () => {
-  it('formats in Asia/Taipei', () => {
+  it('formats in the given time zone', () => {
     const d = new Date('2025-11-01T00:30:00+08:00');
-    expect(formatListDate(d)).toBe('2025.11.01');
-    expect(formatLongDate(d)).toBe('2025 年 11 月 1 日');
+    expect(formatListDate(d, 'Asia/Taipei')).toBe('2025.11.01');
+    expect(formatLongDate(d, 'Asia/Taipei')).toBe('November 1, 2025');
+    expect(formatListDate(d, 'UTC')).toBe('2025.10.31');
   });
 });
 

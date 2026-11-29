@@ -7,6 +7,7 @@
  * labelled with its count and a table view backs the chart for screen readers.
  */
 import { ARCHIVE_THEMES } from '../../config/site';
+import { UI } from '../../config/ui';
 import type { Post } from '../../lib/posts';
 
 interface Props {
@@ -14,7 +15,7 @@ interface Props {
 }
 
 const { posts } = Astro.props;
-const OTHER = '其他';
+const OTHER = UI.archive.other;
 const lower = (list: readonly string[] = []) => list.map((v) => v.toLowerCase());
 const themeOf = (post: Post) => {
   const tags = lower(post.tags);
@@ -42,15 +43,16 @@ const busiest = rows.reduce((a, b) => (b.total > a.total ? b : a), rows[0]);
 const avgMinutes = posts.length ? Math.round(posts.reduce((n, p) => n + p.readingMinutes, 0) / posts.length) : 0;
 const span = years.length ? years[0] - years[years.length - 1] + 1 : 0;
 const kpis = [
-  { label: '文章', value: posts.length, unit: '篇' },
-  { label: '寫作', value: span, unit: '年', note: years.length ? `${years[years.length - 1]}–${years[0]}` : '' },
-  { label: '平均閱讀', value: avgMinutes, unit: '分鐘' },
-  { label: '最活躍', value: busiest?.year ?? '–', unit: '', note: busiest ? `${busiest.total} 篇` : '' },
+  { label: UI.archive.kpiPosts, value: posts.length, unit: '' },
+  { label: UI.archive.kpiYears, value: span, unit: UI.archive.kpiYearsUnit(span), note: years.length ? `${years[years.length - 1]}–${years[0]}` : '' },
+  { label: UI.archive.kpiAvgRead, value: avgMinutes, unit: UI.archive.kpiAvgReadUnit },
+  { label: UI.archive.kpiBusiest, value: busiest?.year ?? '–', unit: '', note: busiest ? UI.count.posts(busiest.total) : '' },
 ];
-const describe = (r: (typeof rows)[number]) => `${r.year} 年 ${r.total} 篇：${r.segments.map((s) => `${s.name} ${s.count}`).join('、')}`;
+const describe = (r: (typeof rows)[number]) =>
+  UI.archive.describeYear(r.year, r.total, r.segments.map((s) => `${s.name} ${s.count}`).join(', '));
 ---
 
-<section class="overview" aria-label="寫作概況" hidden={posts.length === 0}>
+<section class="overview" aria-label={UI.archive.overview} hidden={posts.length === 0}>
   <dl class="kpis">
     {
       kpis.map((k) => (
@@ -68,7 +70,7 @@ const describe = (r: (typeof rows)[number]) => `${r.year} 年 ${r.total} 篇：$
 
   <div class="chart">
     <div class="chart-head">
-      <h2 class="chart-title">每年的寫作主題</h2>
+      <h2 class="chart-title">{UI.archive.chartTitle}</h2>
       <ul class="legend" aria-hidden="true">
         {
           totals.map((t) => (
@@ -90,25 +92,25 @@ const describe = (r: (typeof rows)[number]) => `${r.year} 年 ${r.total} 篇：$
               <span class="track">
                 <span class="fill" style={`--w:${((r.total / max) * 100).toFixed(2)}%`} aria-hidden="true">
                   {r.segments.map((s) => (
-                    <span class={`seg s${s.slot}`} style={`flex-grow:${s.count}`} title={`${r.year} · ${s.name} ${s.count} 篇`}>
+                    <span class={`seg s${s.slot}`} style={`flex-grow:${s.count}`} title={`${r.year} · ${s.name} · ${UI.count.posts(s.count)}`}>
                       {s.count}
                     </span>
                   ))}
                 </span>
               </span>
-              <span class="total">{r.total} 篇</span>
+              <span class="total">{UI.count.posts(r.total)}</span>
             </a>
           </li>
         ))
       }
     </ol>
     <table class="sr-only">
-      <caption>每年各主題的文章數</caption>
+      <caption>{UI.archive.tableCaption}</caption>
       <thead>
         <tr>
-          <th scope="col">年份</th>
+          <th scope="col">{UI.archive.tableYear}</th>
           {series.map((name) => <th scope="col">{name}</th>)}
-          <th scope="col">合計</th>
+          <th scope="col">{UI.archive.tableTotal}</th>
         </tr>
       </thead>
       <tbody>

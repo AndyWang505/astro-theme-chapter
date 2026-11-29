@@ -1,12 +1,12 @@
 /**
  * Random posts in the right rail (components/rail/RandomPosts.astro): a fresh pick after every
- * swup page view and on "換一批". The first load is picked by the component's inline script.
+ * swup page view and on "Shuffle". The first load is picked by the component's inline script.
  */
 function pick(root: HTMLElement): void {
   const items = [...root.querySelectorAll<HTMLElement>('[data-random-item]')];
   const n = Number(root.dataset.count) || 3;
   const current = items.filter((el) => !el.hidden);
-  // Prefer posts not on screen now, so "換一批" always changes something.
+  // Prefer posts not on screen now, so "Shuffle" always changes something.
   const pool = items.length - current.length >= n ? items.filter((el) => el.hidden) : items;
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));

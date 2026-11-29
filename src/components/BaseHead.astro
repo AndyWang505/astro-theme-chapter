@@ -1,8 +1,10 @@
 ---
-// Import the global.css file here so that it is included on
-// all pages through the use of the <BaseHead /> component.
-import '../styles/base.css';
+// Self-hosted fonts (no requests to third-party font services). The Noto Sans TC files are split
+// by unicode-range, so a page only downloads the glyph ranges it uses.
+import '@fontsource-variable/noto-sans-tc';
+import '@fontsource-variable/jetbrains-mono';
 import { DEFAULT_BLOG_IMAGE, SITE_TITLE, SITE_CONFIG, AUTHOR } from '../config/site';
+import { LOCALE } from '../config/ui';
 
 export interface ArticleMeta {
   /** Title without the site suffix, used as the JSON-LD headline. */
@@ -43,6 +45,7 @@ const jsonLd = article && {
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta name="generator" content={Astro.generator} />
 
@@ -52,9 +55,6 @@ const jsonLd = article && {
 {preloadImage && <link rel="preload" href={preloadImage} as="image" />}
 
 <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="/rss.xml" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
@@ -67,7 +67,7 @@ const jsonLd = article && {
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={article ? 'article' : 'website'} />
 <meta property="og:site_name" content={SITE_TITLE} />
-<meta property="og:locale" content="zh_TW" />
+<meta property="og:locale" content={LOCALE.ogLocale} />
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />

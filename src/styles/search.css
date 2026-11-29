@@ -11,8 +11,8 @@
   justify-content: center;
   padding: max(12vh, var(--space-6)) var(--space-3) var(--space-6);
   background: var(--color-scrim);
-  backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
   animation: search-fade var(--duration-base) var(--ease-standard);
 }
 .search-scrim.closing {
@@ -34,8 +34,8 @@
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .search-panel {
     background: var(--color-surface-popover);
-    backdrop-filter: var(--blur-popover);
     -webkit-backdrop-filter: var(--blur-popover);
+    backdrop-filter: var(--blur-popover);
   }
 }
 .search-scrim.closing .search-panel {
@@ -169,7 +169,7 @@
     display: flex;
   }
 }
-/* "取消" on touch screens and on phones (full-screen sheet); the esc hint elsewhere. */
+/* "Cancel" on touch screens and on phones (full-screen sheet); the esc hint elsewhere. */
 @media (pointer: fine) and (min-width: 640px) {
   .search-close {
     display: none;
@@ -199,8 +199,8 @@
 @media (max-width: 639.98px) {
   .search-scrim {
     padding: 0;
-    backdrop-filter: none;
     -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
   .search-panel {
     width: 100%;

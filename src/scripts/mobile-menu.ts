@@ -2,6 +2,8 @@
  * Mobile menu toggle.
  * Safe to call on every page view; previous listeners are removed first.
  */
+import { UI } from '../config/ui';
+
 let cleanup: (() => void) | undefined;
 
 export function initMobileMenu(): void {
@@ -35,7 +37,7 @@ export function initMobileMenu(): void {
       }
     }
     button.setAttribute('aria-expanded', String(open));
-    button.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+    button.setAttribute('aria-label', open ? UI.nav.closeMenu : UI.nav.openMenu);
     document.documentElement.style.overflow = open ? 'hidden' : '';
     if (open) panel.querySelector<HTMLElement>('a')?.focus();
     else if (restoreFocus) button.focus();

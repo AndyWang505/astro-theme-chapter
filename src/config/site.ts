@@ -4,6 +4,12 @@ export const SITE_CONFIG = {
   description: 'A three-column Astro theme for long-form technical posts and series.',
   author: 'Your Name',
   url: 'https://example.com',
+  /**
+   * IANA time zone for post dates, e.g. 'America/New_York' or 'Asia/Taipei'. Leave undefined to use
+   * the build machine's time zone. Set it if your local and deploy machines differ, so dates do not
+   * shift by a day.
+   */
+  timeZone: undefined as string | undefined,
 } as const;
 
 // Default images (files in public/)
@@ -26,7 +32,7 @@ export const AUTHOR = {
   bio: 'Writing about the things I build and learn.',
   avatar: IMAGES.defaultAvatar,
   links: {
-    github: 'https://github.com/',
+    github: 'https://github.com/AndyWang505/astro-theme-chapter',
     x: '',
     email: 'mailto:you@example.com',
     rss: '/rss.xml',
@@ -57,11 +63,9 @@ export const FOOTER: {
  * Order is also the chart's colour slot order (keep it; it is part of the colour-blind safety).
  */
 export const ARCHIVE_THEMES: readonly { name: string; tags?: readonly string[]; categories?: readonly string[] }[] = [
-  { name: 'Frontend', categories: ['Frontend'] },
-  { name: 'Backend', categories: ['Backend'] },
-  { name: 'Architecture', categories: ['Architecture'] },
-  { name: 'Tooling', categories: ['Tooling'] },
-  { name: 'Career', categories: ['Career'] },
+  { name: 'Guides', categories: ['Guides'] },
+  { name: 'Writing', categories: ['Writing'] },
+  { name: 'Customization', categories: ['Customization'] },
 ];
 
 /** Tags treated as article series, in priority order. */
@@ -69,6 +73,6 @@ export const SITE_SERIES: readonly string[] = ['Getting-Started'];
 
 /** Every tag a post may use. Add a tag here before using it in a post; a test enforces this. */
 export const ALLOWED_TAGS = {
-  tech: ['JavaScript', 'TypeScript', 'React', 'CSS', 'Astro', 'Git'],
-  topic: ['Getting-Started', 'Writing', 'Performance', 'Testing', 'Architecture'],
+  tech: ['Astro', 'Markdown', 'CSS', 'TypeScript'],
+  topic: ['Getting-Started', 'Code-Blocks', 'Math', 'Images', 'Design-Tokens', 'CJK', 'i18n', 'Deployment', 'Drafts'],
 } as const;

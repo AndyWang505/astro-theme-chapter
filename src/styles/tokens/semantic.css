@@ -8,8 +8,8 @@
 /* ===== Theme-independent scales ===== */
 :root {
   /* Font families */
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Latin Quotes", "PingFang TC", "Noto Sans TC", "Noto Sans TC Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Font sizes: fluid from 390px to 2560px viewport */
   --text-xs: 0.75rem;                                          /* 12, meta and labels */

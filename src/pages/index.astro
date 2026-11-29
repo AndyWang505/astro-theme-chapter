@@ -11,6 +11,7 @@ import { getSeriesOf, getSortedPosts } from '../lib/posts';
 import { BANNER_CONFIG } from '../config/banner';
 import { SITE_TITLE } from '../config/site';
 import { PAGE_SIZE } from '../config/pagination';
+import { UI } from '../config/ui';
 
 const posts = await getSortedPosts();
 const [lead, ...rest] = posts;
@@ -22,10 +23,10 @@ const series = lead ? await getSeriesOf(lead) : undefined;
   <h1 class="sr-only">{SITE_TITLE}</h1>
   <HomeHero light={BANNER_CONFIG.light} dark={BANNER_CONFIG.dark} />
   <div class="px-4 lg:px-10 wide:px-12">
-    <FeedHeader title="最新文章" moreHref="/archive/" moreLabel="所有文章 ›" />
+    <FeedHeader title={UI.home.latest} moreHref="/archive/" moreLabel={UI.home.allPosts} />
     {lead && <LeadPost post={lead} series={series} />}
     <PostGrid posts={rest.slice(0, PAGE_SIZE - 1)} />
-    {posts.length > PAGE_SIZE && <FeedPager nextHref="/2/" moreLabel="更多文章" />}
+    {posts.length > PAGE_SIZE && <FeedPager nextHref="/2/" moreLabel={UI.home.morePosts} />}
   </div>
   <HomeRightRail slot="right" />
 </Layout>

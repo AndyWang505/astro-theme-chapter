@@ -3,6 +3,7 @@
  * Latest post, larger, with its series list beside it when the center column is >= 640px.
  */
 import SectionLabel from '../ui/SectionLabel.astro';
+import { UI } from '../../config/ui';
 import { padChapter } from '../../lib/toc';
 import type { Post, Series } from '../../lib/posts';
 
@@ -16,19 +17,19 @@ const { post, series } = Astro.props;
 
 <div class:list={['lead', series && 'lead--series']}>
   <a href={post.url} class="group block min-w-0">
-    <span class="text-xs font-semibold text-accent">最新 · {post.category}</span>
+    <span class="text-xs font-semibold text-accent">{UI.home.leadBadge} · {post.category}</span>
     <h3 class="lead-title m-0 mb-2 mt-1.5 leading-tight tracking-tight text-fg transition-colors duration-base group-hover:text-accent">
       {post.title}
     </h3>
     <p class="m-0 line-clamp-5 text-base leading-relaxed text-fg-body">{post.description}</p>
     <p class="m-0 mt-3 text-xs tabular-nums text-fg-muted">
-      <time datetime={post.isoDate}>{post.dateText}</time> · {post.readingMinutes} 分鐘 · <span class="text-accent">閱讀 ›</span>
+      <time datetime={post.isoDate}>{post.dateText}</time> · {UI.count.minutes(post.readingMinutes)} · <span class="text-accent">{UI.home.read}</span>
     </p>
   </a>
   {
     series && (
-      <aside class="lead-side" aria-label="所屬系列">
-        <SectionLabel text={`${series.tag} 系列 · 第 ${series.index} 篇`} />
+      <aside class="lead-side" aria-label={UI.home.seriesLabel}>
+        <SectionLabel text={UI.home.seriesPart(series.tag, series.index)} />
         <ol class="m-0 list-none p-0 text-sm">
           {series.posts.map((p, i) => (
             <li
