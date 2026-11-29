@@ -17,6 +17,7 @@ import { pluginLineNumbers } from '@expressive-code/plugin-line-numbers';
 import { pluginLanguageBadge } from './plugins/expressive-code/language-badge';
 import rehypeWrapTables from './plugins/rehype/wrap-tables';
 import { SITE_CONFIG } from './src/config/site';
+import { UI } from './src/config/ui';
 
 // https://astro.build/config
 export default defineConfig({
@@ -109,6 +110,7 @@ export default defineConfig({
           behavior: 'append',
           properties: {
             class: 'heading-link',
+            ariaLabel: UI.post.headingLink,
           },
         }],
         rehypeMathjax,

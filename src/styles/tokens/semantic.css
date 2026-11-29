@@ -84,7 +84,7 @@
   --color-fg-default: var(--palette-gray-900);   /* headings, primary text */
   --color-fg-body: var(--palette-gray-700);      /* body copy, excerpts */
   --color-fg-muted: var(--palette-gray-600);     /* dates, captions, labels */
-  --color-fg-subtle: var(--palette-gray-500);    /* decoration only: numbers, markers, check marks */
+  --color-fg-subtle: var(--palette-gray-500);    /* decoration only: list markers, check marks (below text contrast) */
   --color-border-default: var(--palette-gray-300); /* column lines, header bottom, list headings */
   --color-border-muted: var(--palette-gray-150);   /* between list items and blocks inside a column */
   --color-accent: var(--palette-blue-600);
