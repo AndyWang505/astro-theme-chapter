@@ -164,7 +164,7 @@ Site-specific settings and content are in `src/config/` and `src/content/`:
 | `src/content/about.md` | The text of the about page |
 | `public/` | Avatar, favicon and the default social image |
 
-Set `url` in `site.ts` to the site's domain before deploying. The sitemap, RSS feed, canonical links and `robots.txt` are built from it.
+Set `url` in `site.ts` to the site's domain before deploying. The sitemap, RSS feed, canonical links and `robots.txt` are built from it. On Vercel, the production domain is used automatically when `VERCEL_PROJECT_PRODUCTION_URL` is set.
 
 The demo posts double as documentation. [Configuring Chapter](./src/content/blog/configuring-chapter.md) walks through every setting, [Writing Long-Form Posts with Chapters](./src/content/blog/writing-long-form-posts.md) explains chapters, series and drafts, and the others cover [images](./src/content/blog/images-and-covers.md), [colours and fonts](./src/content/blog/customizing-the-design.md) and [deployment](./src/content/blog/deploying.md). They can be deleted once no longer needed.
 
