@@ -61,7 +61,7 @@ The line under the title is generated from the post:
 
 A series is a group of posts that build on each other. To start one, add a tag to `SITE_SERIES` in `src/config/site.ts` and give each post in the series that tag. Posts are ordered by publish date.
 
-This post is part 3 of the **Getting-Started** series. On the home page, the newest post shows the whole series beside it, with the current part in bold.
+This post is part 3 of the **Getting-Started** series: the box under the title lists every part, with the current one in bold. On the home page, the newest post shows its series beside it in the same way.
 
 If a post carries two series tags, the one listed first in `SITE_SERIES` wins.
 

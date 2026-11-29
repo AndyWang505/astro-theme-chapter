@@ -101,6 +101,7 @@ export const UI = {
     prev: '‹ Previous',
     next: 'Next ›',
     related: 'Related posts',
+    seriesPart: (tag: string, n: number, total: number) => `${tag} series · Part ${n} of ${total}`,
   },
   archive: {
     overview: 'Writing overview',

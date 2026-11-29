@@ -18,7 +18,7 @@ A technical post works more like a short book than a status update. Readers skim
 ## Features
 
 - Numbered chapters with a sticky table of contents, current-chapter highlight, reading progress and a `3 / 6` counter
-- Series: group posts by tag; the newest post on the home page shows its series with every part
+- Series: group posts by tag; each post lists every part of its series, and so does the newest post on the home page
 - Three-column layout that becomes two columns and then one on smaller screens
 - CJK typography: self-hosted Noto Sans TC split by Unicode range, CJK-aware reading time, CJK tags and categories in URLs
 - Code blocks by [Expressive Code](https://expressive-code.com/): github-light and Tokyo Night themes, file titles, terminal frames, line numbers, highlighted lines, diffs and collapsible sections
