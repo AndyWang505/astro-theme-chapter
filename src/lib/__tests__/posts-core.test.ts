@@ -15,7 +15,7 @@ import {
 
 function entry(slug: string, date: string, extra: Partial<PostSource['data']> = {}): PostSource {
   return {
-    slug,
+    id: slug,
     body: '測試內容',
     data: {
       title: slug,

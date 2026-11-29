@@ -7,8 +7,8 @@ import { getReadingTime, getWordCount } from './utils/readingTime';
 
 /** Minimal shape of a blog collection entry that the helpers need. */
 export interface PostSource {
-  slug: string;
-  body: string;
+  id: string;
+  body?: string;
   data: {
     title: string;
     description: string;
@@ -82,8 +82,8 @@ export function toPost<E extends PostSource>(entry: E): Post<E> {
   const category = data.category.trim();
   const cover = data.heroImage?.trim() || undefined;
   return {
-    slug: entry.slug,
-    url: `/post/${entry.slug}/`,
+    slug: entry.id,
+    url: `/post/${entry.id}/`,
     title: data.title,
     description: data.description,
     category,
@@ -94,7 +94,7 @@ export function toPost<E extends PostSource>(entry: E): Post<E> {
     dateText: formatListDate(data.pubDate),
     longDate: formatLongDate(data.pubDate),
     isoDate: data.pubDate.toISOString(),
-    readingMinutes: getReadingTime(getWordCount(entry.body)),
+    readingMinutes: getReadingTime(getWordCount(entry.body ?? '')),
     cover,
     entry,
   };

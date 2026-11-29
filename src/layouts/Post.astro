@@ -2,7 +2,7 @@
 /**
  * Article page: left nav rail (from 1440px), article (720px measure) and chapter TOC.
  */
-import type { CollectionEntry } from 'astro:content';
+import { render, type CollectionEntry } from 'astro:content';
 import Layout from './Layout.astro';
 import NavRail from '../components/rail/NavRail.astro';
 import PostHeader from '../components/post/PostHeader.astro';
@@ -20,9 +20,9 @@ interface Props {
 
 const { entry } = Astro.props;
 const post = toPost(entry);
-const { headings } = await entry.render();
+const { headings } = await render(entry);
 const chapters = buildChapters(headings);
-const [{ prev, next }, related] = await Promise.all([getPrevNext(entry.slug), getRelatedPosts(entry.slug, 3)]);
+const [{ prev, next }, related] = await Promise.all([getPrevNext(entry.id), getRelatedPosts(entry.id, 3)]);
 ---
 
 <Layout variant="post" current="posts" title={post.title} description={post.description} image={post.cover}
