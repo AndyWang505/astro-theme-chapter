@@ -32,7 +32,7 @@ export const AUTHOR = {
   bio: 'Writing about the things I build and learn.',
   avatar: IMAGES.defaultAvatar,
   links: {
-    github: 'https://github.com/AndyWang505/astro-theme-chapter',
+    github: 'https://github.com',
     x: '',
     email: 'mailto:you@example.com',
     rss: '/rss.xml',
