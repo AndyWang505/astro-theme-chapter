@@ -1,7 +1,8 @@
 ---
-// Import the global.css file here so that it is included on
-// all pages through the use of the <BaseHead /> component.
-import '../styles/base.css';
+// Self-hosted fonts (no requests to third-party font services). The Noto Sans TC files are split
+// by unicode-range, so a page only downloads the glyph ranges it uses.
+import '@fontsource-variable/noto-sans-tc';
+import '@fontsource-variable/jetbrains-mono';
 import { DEFAULT_BLOG_IMAGE, SITE_TITLE, SITE_CONFIG, AUTHOR } from '../config/site';
 
 export interface ArticleMeta {
@@ -52,9 +53,6 @@ const jsonLd = article && {
 {preloadImage && <link rel="preload" href={preloadImage} as="image" />}
 
 <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="/rss.xml" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />

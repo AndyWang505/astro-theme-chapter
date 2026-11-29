@@ -100,7 +100,7 @@ describe('styling ownership rules', () => {
   });
 
   it('the v1 base.css is not loaded', () => {
-    const KNOWN = ['components/BaseHead.astro'];
+    const KNOWN: string[] = [];
     const all = walk(src).filter((p) => /\.(astro|ts|tsx|mjs|css)$/.test(p) && !p.includes('__tests__'));
     expect(offenders(all, (s) => /['"][^'"]*base\.css['"]/.test(s))).toEqual(KNOWN);
   });
