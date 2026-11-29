@@ -33,6 +33,23 @@ export const AUTHOR = {
   },
 } as const;
 
+// Site footer.
+export const FOOTER: {
+  /** Name after the ©. */
+  owner: string;
+  /** First year of the site, shown as "2021–2026". Leave undefined to show only the current year. */
+  startYear?: number;
+  /** License for your posts, shown on the right. Set to null to hide it. */
+  license: { name: string; url: string } | null;
+  /** Show "Built with Astro & Chapter". */
+  showCredit: boolean;
+} = {
+  owner: SITE_CONFIG.author,
+  startYear: undefined,
+  license: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+  showCredit: true,
+};
+
 /**
  * Archive overview: posts grouped into themes for the yearly chart. Each theme matches one of
  * the five post categories, so every post lands in exactly the theme named after its category
