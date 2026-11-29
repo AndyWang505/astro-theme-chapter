@@ -164,7 +164,7 @@ pnpm dev
 | `src/content/about.md` | 關於頁內文 |
 | `public/` | 頭像、favicon、預設分享圖 |
 
-部署前請將 `site.ts` 的 `url` 設為網站網域。sitemap、RSS、canonical 連結與 `robots.txt` 皆依此產生。
+部署前請將 `site.ts` 的 `url` 設為網站網域。sitemap、RSS、canonical 連結與 `robots.txt` 皆依此產生。部署到 Vercel 時，會自動改用 `VERCEL_PROJECT_PRODUCTION_URL` 的正式網域。
 
 ### 中文介面
 

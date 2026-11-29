@@ -3,7 +3,7 @@
 // by unicode-range, so a page only downloads the glyph ranges it uses.
 import '@fontsource-variable/noto-sans-tc';
 import '@fontsource-variable/jetbrains-mono';
-import { DEFAULT_BLOG_IMAGE, SITE_TITLE, SITE_CONFIG, AUTHOR } from '../config/site';
+import { DEFAULT_BLOG_IMAGE, SITE_TITLE, AUTHOR } from '../config/site';
 import { LOCALE } from '../config/ui';
 
 export interface ArticleMeta {
@@ -38,7 +38,7 @@ const jsonLd = article && {
   dateModified: (article.modifiedTime ?? article.publishedTime).toISOString(),
   keywords: article.tags.join(', '),
   mainEntityOfPage: canonicalURL.href,
-  author: { '@type': 'Person', name: AUTHOR.name, url: SITE_CONFIG.url },
+  author: { '@type': 'Person', name: AUTHOR.name, url: Astro.site?.href },
 };
 ---
 

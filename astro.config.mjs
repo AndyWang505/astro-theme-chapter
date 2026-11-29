@@ -21,7 +21,10 @@ import { UI } from './src/config/ui';
 
 // https://astro.build/config
 export default defineConfig({
-  site: SITE_CONFIG.url,
+  // On Vercel, use the production domain so a deployed demo does not point to the placeholder URL.
+  site: process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : SITE_CONFIG.url,
   integrations: [swup({
     theme: false,
     animationClass: "transition-swup-",
