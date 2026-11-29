@@ -2,6 +2,8 @@
  * Pure post helpers. No `astro:content` import, so they can be unit tested.
  * `src/lib/posts.ts` wires them to the content collection.
  */
+import { SITE_CONFIG } from '../config/site';
+import { LOCALE } from '../config/ui';
 import { toPathSegment } from './utils/path';
 import { getReadingTime, getWordCount } from './utils/readingTime';
 
@@ -32,7 +34,7 @@ export interface Post<E extends PostSource = PostSource> {
   updatedDate?: Date;
   /** YYYY.MM.DD, used in lists. */
   dateText: string;
-  /** YYYY 年 M 月 D 日, used on the article page. */
+  /** Long date in the UI locale ("November 1, 2026"), used on the article page. */
   longDate: string;
   isoDate: string;
   readingMinutes: number;
@@ -46,11 +48,9 @@ export interface Count {
   href: string;
 }
 
-const TIME_ZONE = 'Asia/Taipei';
-
-function dateParts(date: Date) {
+function dateParts(date: Date, timeZone = SITE_CONFIG.timeZone) {
   const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: TIME_ZONE,
+    timeZone,
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
@@ -59,14 +59,13 @@ function dateParts(date: Date) {
   return { y: get('year'), m: get('month'), d: get('day') };
 }
 
-export function formatListDate(date: Date): string {
-  const { y, m, d } = dateParts(date);
+export function formatListDate(date: Date, timeZone = SITE_CONFIG.timeZone): string {
+  const { y, m, d } = dateParts(date, timeZone);
   return `${y}.${m}.${d}`;
 }
 
-export function formatLongDate(date: Date): string {
-  const { y, m, d } = dateParts(date);
-  return `${y} 年 ${Number(m)} 月 ${Number(d)} 日`;
+export function formatLongDate(date: Date, timeZone = SITE_CONFIG.timeZone): string {
+  return new Intl.DateTimeFormat(LOCALE.dates, { timeZone, year: 'numeric', month: 'long', day: 'numeric' }).format(date);
 }
 
 export function categoryHref(name: string): string {

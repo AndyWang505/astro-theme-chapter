@@ -5,6 +5,7 @@
  */
 import { Image } from 'astro:assets';
 import type { Post } from '../../lib/posts';
+import { UI } from '../../config/ui';
 
 interface Props {
   post: Post;
@@ -17,7 +18,7 @@ const { post } = Astro.props;
   <div class="min-w-0 flex-1">
     <p class="m-0 mb-1.5 text-xs tabular-nums text-fg-muted">
       <b class="font-semibold text-accent">{post.category}</b> · <time datetime={post.isoDate}>{post.dateText}</time> ·{' '}
-      {post.readingMinutes} 分鐘
+      {UI.count.minutes(post.readingMinutes)}
     </p>
     <h3 class="m-0 mb-1.5 text-lg leading-snug tracking-snug text-fg transition-colors duration-base group-hover:text-accent">
       {post.title}

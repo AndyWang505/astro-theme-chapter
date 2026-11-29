@@ -8,6 +8,7 @@ import CategoryFilter from '../../../components/post-list/CategoryFilter.astro';
 import PostGrid from '../../../components/post-list/PostGrid.astro';
 import { getCategoryCounts, getSortedPosts } from '../../../lib/posts';
 import { toPathSegment } from '../../../lib/utils/path';
+import { UI } from '../../../config/ui';
 
 export const getStaticPaths = (async () => {
   const counts = await getCategoryCounts();
@@ -18,7 +19,7 @@ const { name } = Astro.props as { name: string };
 const posts = (await getSortedPosts()).filter((p) => p.category === name);
 ---
 
-<Layout variant="list" current="category" title={`分類：${name}`}>
+<Layout variant="list" current="category" title={UI.categories.one(name)}>
   <NavRail slot="left" currentCategory={name} mobileCategories allHref="/archive/category/" />
   <div class="px-4 pb-12 lg:px-10 wide:px-12">
     <FeedHeader as="h1" title={name} count={posts.length} />

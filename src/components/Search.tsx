@@ -3,6 +3,7 @@ import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode } fr
 import { createPortal } from 'react-dom';
 import { IoSearch } from 'react-icons/io5';
 import '../styles/search.css';
+import { UI } from '../config/ui';
 
 /**
  * Header search: trigger buttons (pill from 1024px, icon below) and a glass command palette.
@@ -181,12 +182,12 @@ export default function Search({ posts }: SearchProps) {
               if (e.target === e.currentTarget) closeSearch();
             }}
           >
-            <div className="search-panel" role="dialog" aria-modal="true" aria-label="搜尋文章" onKeyDown={onKeyDown}>
+            <div className="search-panel" role="dialog" aria-modal="true" aria-label={UI.search.open} onKeyDown={onKeyDown}>
               <div className="search-field">
                 <IoSearch className="h-5 w-5 shrink-0 text-fg-muted" aria-hidden="true" />
                 <input
                   type="search"
-                  placeholder="搜尋文章、分類或標籤…"
+                  placeholder={UI.search.placeholder}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   role="combobox"
@@ -202,19 +203,19 @@ export default function Search({ posts }: SearchProps) {
                   esc
                 </span>
                 <button type="button" className="search-close" onClick={closeSearch}>
-                  取消
+                  {UI.search.cancel}
                 </button>
               </div>
 
               <div className="search-body" ref={listRef}>
                 {hasQuery && items.length === 0 ? (
                   <p className="search-empty">
-                    找不到和「{query.trim()}」相關的文章，試試其他關鍵字。
+                    {UI.search.noResults(query.trim())}
                   </p>
                 ) : (
                   <>
                     <p className="search-section" id="search-listbox-label">
-                      {hasQuery ? `${items.length} 篇相關文章` : '最近文章'}
+                      {hasQuery ? UI.search.results(items.length) : UI.search.recent}
                     </p>
                     <div id="search-listbox" role="listbox" aria-labelledby="search-listbox-label">
                       {items.map((post, i) => (
@@ -251,17 +252,17 @@ export default function Search({ posts }: SearchProps) {
                 <span>
                   <kbd className="search-kbd">↑</kbd>
                   <kbd className="search-kbd">↓</kbd>
-                  選擇
+                  {UI.search.select}
                 </span>
                 <span>
                   <kbd className="search-kbd">↵</kbd>
-                  開啟
+                  {UI.search.openKey}
                 </span>
                 <span>
                   <kbd className="search-kbd">esc</kbd>
-                  關閉
+                  {UI.search.close}
                 </span>
-                <span className="count">共 {posts.length} 篇</span>
+                <span className="count">{UI.search.total(posts.length)}</span>
               </div>
             </div>
           </div>,
@@ -274,12 +275,12 @@ export default function Search({ posts }: SearchProps) {
       <button
         type="button"
         onClick={openSearch}
-        aria-label="搜尋文章"
+        aria-label={UI.search.open}
         aria-haspopup="dialog"
         className="hidden lg:flex h-control min-w-[200px] items-center gap-2 rounded-full bg-bg-muted px-3 text-sm text-fg-muted transition-colors duration-fast hover:text-fg"
       >
         <IoSearch className="h-3.5 w-3.5" aria-hidden="true" />
-        <span>搜尋文章</span>
+        <span>{UI.search.open}</span>
         <span className="ml-auto text-xs" aria-hidden="true">
           {shortcut}
         </span>
@@ -287,7 +288,7 @@ export default function Search({ posts }: SearchProps) {
       <button
         type="button"
         onClick={openSearch}
-        aria-label="搜尋文章"
+        aria-label={UI.search.open}
         aria-haspopup="dialog"
         className="flex lg:hidden h-11 w-11 items-center justify-center rounded-full text-fg transition-colors duration-fast hover:bg-bg-muted"
       >

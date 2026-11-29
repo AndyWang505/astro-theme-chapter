@@ -1,4 +1,5 @@
 /** Shared navigation and shell contract types. */
+import { UI } from '../../config/ui';
 
 export type NavKey = 'home' | 'posts' | 'category' | 'tags' | 'about';
 
@@ -8,9 +9,9 @@ export type RailLeft = 'lg' | 'wide' | 'none';
 export type RailRight = 'rail' | 'toc' | 'none';
 
 export const NAV_ITEMS: { key: NavKey; label: string; href: string }[] = [
-  { key: 'home', label: '首頁', href: '/' },
-  { key: 'posts', label: '文章', href: '/archive/' },
-  { key: 'category', label: '分類', href: '/archive/category/' },
-  { key: 'tags', label: '標籤', href: '/archive/tag/' },
-  { key: 'about', label: '關於', href: '/about/' },
+  { key: 'home', label: UI.nav.home, href: '/' },
+  { key: 'posts', label: UI.nav.posts, href: '/archive/' },
+  { key: 'category', label: UI.nav.categories, href: '/archive/category/' },
+  { key: 'tags', label: UI.nav.tags, href: '/archive/tag/' },
+  { key: 'about', label: UI.nav.about, href: '/about/' },
 ];

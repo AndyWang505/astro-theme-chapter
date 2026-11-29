@@ -9,6 +9,7 @@ import SiteFooter from '../components/layout/SiteFooter.astro';
 import MobileMenu from '../components/layout/MobileMenu.astro';
 import type { NavKey, RailLeft, RailRight } from '../components/layout/nav';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../config/site';
+import { LOCALE, UI } from '../config/ui';
 import '../styles/tailwind.css';
 import '../styles/tokens/index.css';
 import '../styles/global.css';
@@ -46,7 +47,7 @@ const left: RailLeft = !hasLeft ? 'none' : variant === 'post' ? 'wide' : 'lg';
 const right: RailRight = !hasRight ? 'none' : variant === 'post' ? 'toc' : 'rail';
 ---
 
-<html lang="zh-Hant">
+<html lang={LOCALE.lang}>
   <head>
     <script is:inline>
       (function () {
@@ -64,7 +65,7 @@ const right: RailRight = !hasRight ? 'none' : variant === 'post' ? 'toc' : 'rail
     <BaseHead title={pageTitle} description={description ?? SITE_DESCRIPTION} image={image} preloadImage={preloadImage} article={article} />
   </head>
   <body>
-    <a class="skip-link" href="#main">跳到主要內容</a>
+    <a class="skip-link" href="#main">{UI.skipToContent}</a>
     <div id="swup-header" class="sticky top-0 z-header">
       <SiteHeader left={left} right={right} current={current} progress={variant === 'post'} />
       <MobileMenu current={current} />
@@ -72,7 +73,7 @@ const right: RailRight = !hasRight ? 'none' : variant === 'post' ? 'toc' : 'rail
     <div id="swup-shell" class="shell" data-left={left} data-right={right}>
       {
         hasLeft && (
-          <aside class="shell-left" aria-label="側欄導覽">
+          <aside class="shell-left" aria-label={UI.nav.leftRail}>
             <slot name="left" />
           </aside>
         )
@@ -82,7 +83,7 @@ const right: RailRight = !hasRight ? 'none' : variant === 'post' ? 'toc' : 'rail
       </main>
       {
         hasRight && (
-          <aside class="shell-right" aria-label={right === 'toc' ? '章節目錄' : '補充資訊'}>
+          <aside class="shell-right" aria-label={right === 'toc' ? UI.post.toc : UI.nav.rightRail}>
             <slot name="right" />
           </aside>
         )

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { IoSunny, IoMoon } from 'react-icons/io5';
+import { UI } from '../config/ui';
 
 const themes = ['light', 'dark'];
 
@@ -9,7 +10,7 @@ export default function ThemeToggle() {
     if (import.meta.env.SSR) {
       return undefined;
     }
-    // 使用 inline script 設置的全域變數
+    // Global set by the inline theme script in the layout
     return (window as any).__theme || 'light';
   });
 
@@ -36,7 +37,7 @@ export default function ThemeToggle() {
     <button
       onClick={toggleTheme}
       type="button"
-      aria-label="切換深色模式"
+      aria-label={UI.theme.toggle}
       className="flex h-11 w-11 items-center justify-center rounded-full text-fg transition-colors duration-fast hover:bg-bg-muted lg:h-10 lg:w-10"
     >
       {theme === 'light' ? (

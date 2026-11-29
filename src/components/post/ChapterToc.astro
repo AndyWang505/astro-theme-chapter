@@ -9,6 +9,7 @@ import type { MarkdownHeading } from 'astro';
 import Icon from '../ui/Icon.astro';
 import SectionLabel from '../ui/SectionLabel.astro';
 import { buildChapters, padChapter } from '../../lib/toc';
+import { UI } from '../../config/ui';
 
 interface Props {
   headings: MarkdownHeading[];
@@ -35,7 +36,7 @@ const first = chapters[0];
 
       <div id="toc-panel" class="toc-panel" data-toc-panel>
         <div class="toc-head">
-          <SectionLabel as="h2" text="章節目錄">
+          <SectionLabel as="h2" text={UI.post.toc}>
             <span slot="after" class="text-xs tabular-nums text-fg-muted" data-toc-count>
               1 / {total}
             </span>
@@ -43,7 +44,7 @@ const first = chapters[0];
           <div
             class="h-[3px] overflow-hidden rounded-full bg-line-muted"
             role="progressbar"
-            aria-label="閱讀進度"
+            aria-label={UI.post.progress}
             aria-valuemin="0"
             aria-valuemax="100"
             aria-valuenow="0"
@@ -53,7 +54,7 @@ const first = chapters[0];
           </div>
         </div>
 
-        <nav aria-label="章節">
+        <nav aria-label={UI.post.tocNav}>
           {chapters.map((c, i) => (
             <>
               <a href={`#${c.slug}`} class="chap" style={`--i:${i}`} data-toc-link={c.slug} data-chapter={c.no}>
@@ -72,11 +73,11 @@ const first = chapters[0];
         <div class="toc-acts">
           <button type="button" class="act" data-copy-link>
             <Icon name="link" size={13} />
-            <span data-copy-label>複製連結</span>
+            <span data-copy-label>{UI.post.copyLink}</span>
           </button>
           <a href="#main" class="act" data-back-top data-no-swup>
             <span class="lift" aria-hidden="true"><Icon name="arrow-up" size={13} /></span>
-            回到頂端
+            {UI.post.backToTop}
           </a>
         </div>
       </div>

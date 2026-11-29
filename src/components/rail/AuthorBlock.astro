@@ -5,6 +5,7 @@
  */
 import Icon from '../ui/Icon.astro';
 import { AUTHOR } from '../../config/site';
+import { UI } from '../../config/ui';
 
 interface Props {
   variant?: 'full' | 'compact';
@@ -34,7 +35,7 @@ const socials = (
     </a>
   ) : (
     <section
-      aria-label="作者"
+      aria-label={UI.author.label}
       class:list={[
         mobile ? 'flex' : 'hidden',
         'transition-swup-mobile items-center gap-3 p-4 lg:block lg:border-b lg:border-line-muted lg:px-6 lg:pb-6 lg:pt-7',
@@ -42,7 +43,7 @@ const socials = (
     >
       <img
         src={AUTHOR.avatar}
-        alt={`${AUTHOR.name} 頭像`}
+        alt={UI.author.avatarAlt(AUTHOR.name)}
         width="64"
         height="64"
         class="h-11 w-11 shrink-0 rounded-full object-cover lg:mb-3.5 lg:h-16 lg:w-16"

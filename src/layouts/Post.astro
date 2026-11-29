@@ -4,6 +4,7 @@
  */
 import { render, type CollectionEntry } from 'astro:content';
 import Layout from './Layout.astro';
+import { UI } from '../config/ui';
 import NavRail from '../components/rail/NavRail.astro';
 import PostHeader from '../components/post/PostHeader.astro';
 import PostCover from '../components/post/PostCover.astro';
@@ -30,7 +31,7 @@ const [{ prev, next }, related] = await Promise.all([getPrevNext(entry.id), getR
   <NavRail slot="left" variant="compact" currentCategory={post.category} currentTags={post.tags} />
   <article class="px-4 lg:px-12">
     <PostHeader post={post} chapterCount={chapters.length} />
-    <PostCover src={post.cover} alt={`${post.title} 封面`} />
+    <PostCover src={post.cover} alt={UI.post.coverAlt(post.title)} />
     <PostBody><slot /></PostBody>
     <PostFooter prev={prev} next={next} related={related} />
   </article>

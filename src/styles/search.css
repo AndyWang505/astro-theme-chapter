@@ -169,7 +169,7 @@
     display: flex;
   }
 }
-/* "取消" on touch screens and on phones (full-screen sheet); the esc hint elsewhere. */
+/* "Cancel" on touch screens and on phones (full-screen sheet); the esc hint elsewhere. */
 @media (pointer: fine) and (min-width: 640px) {
   .search-close {
     display: none;

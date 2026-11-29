@@ -9,6 +9,7 @@ import ReadingProgress from './ReadingProgress.astro';
 import { SITE_TITLE } from '../../config/site';
 import type { NavKey, RailLeft, RailRight } from './nav';
 import { NAV_ITEMS } from './nav';
+import { UI } from '../../config/ui';
 
 interface Props {
   left: RailLeft;
@@ -26,7 +27,7 @@ const { left, right, current, progress = false } = Astro.props;
   </div>
   <div class="hdr-nav">
     <a href="/" class="brand brand-inline">{SITE_TITLE}</a>
-    <nav class="links" aria-label="主要導覽">
+    <nav class="links" aria-label={UI.nav.label}>
       {
         NAV_ITEMS.map((item) => (
           <a href={item.href} aria-current={item.key === current ? 'page' : undefined}>
@@ -42,7 +43,7 @@ const { left, right, current, progress = false } = Astro.props;
     <button
       type="button"
       class="menu-btn"
-      aria-label="開啟選單"
+      aria-label={UI.nav.openMenu}
       aria-expanded="false"
       aria-controls="mobile-menu"
       data-menu-toggle

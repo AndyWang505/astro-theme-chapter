@@ -4,6 +4,12 @@ export const SITE_CONFIG = {
   description: 'A three-column Astro theme for long-form technical posts and series.',
   author: 'Your Name',
   url: 'https://example.com',
+  /**
+   * IANA time zone for post dates, e.g. 'America/New_York' or 'Asia/Taipei'. Leave undefined to use
+   * the build machine's time zone. Set it if your local and deploy machines differ, so dates do not
+   * shift by a day.
+   */
+  timeZone: undefined as string | undefined,
 } as const;
 
 // Default images (files in public/)
@@ -26,7 +32,7 @@ export const AUTHOR = {
   bio: 'Writing about the things I build and learn.',
   avatar: IMAGES.defaultAvatar,
   links: {
-    github: 'https://github.com/',
+    github: 'https://github.com/AndyWang505/astro-theme-chapter',
     x: '',
     email: 'mailto:you@example.com',
     rss: '/rss.xml',

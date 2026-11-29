@@ -5,6 +5,7 @@
  * Safe to call on every page view; previous listeners are removed first.
  */
 import { readingRatio } from './progress';
+import { UI } from '../config/ui';
 
 /**
  * A heading becomes current once its top passes this line: below the header and
@@ -166,12 +167,12 @@ export function initToc(): void {
     if (!copyLabel) return;
     try {
       await navigator.clipboard.writeText(location.href.split('#')[0]);
-      copyLabel.textContent = '已複製';
+      copyLabel.textContent = UI.post.copied;
     } catch {
-      copyLabel.textContent = '無法複製';
+      copyLabel.textContent = UI.post.copyFailed;
     }
     window.clearTimeout(copyTimer);
-    copyTimer = window.setTimeout(() => (copyLabel.textContent = '複製連結'), 1500);
+    copyTimer = window.setTimeout(() => (copyLabel.textContent = UI.post.copyLink), 1500);
   };
 
   update();
