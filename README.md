@@ -4,7 +4,7 @@
 
 A three-column Astro theme for developers who write long-form technical posts and series, with first-class CJK typography.
 
-![An article in Chapter: numbered chapters in the text and a chapter list with reading progress on the right](./.github/assets/post.webp)
+![Chapter on desktop and phone: an article with numbered chapters and a chapter list with reading progress, in light and Tokyo Night dark mode](./.github/assets/preview.webp)
 
 ## Why Chapter
 
