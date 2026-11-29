@@ -4,7 +4,7 @@
 
 給開發者寫技術長文與系列文的 Astro 主題，三欄版面，中英文排版都顧好。
 
-![Chapter 的文章頁：內文標題帶章節編號，右側是章節目錄與閱讀進度](./.github/assets/post.webp)
+![Chapter 的桌面版與手機版：文章標題帶章節編號，旁邊是章節目錄與閱讀進度，分別為亮色與 Tokyo Night 暗色](./.github/assets/preview.webp)
 
 ## 為什麼選 Chapter
 
