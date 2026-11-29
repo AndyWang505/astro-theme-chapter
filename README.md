@@ -15,6 +15,26 @@ A technical post works more like a short book than a status update. Readers skim
 - **Quiet by default.** Neutral greys and one accent colour in light mode, Tokyo Night in dark mode, and code blocks that match both.
 - **Chinese and Japanese read well too.** Line height, font fallbacks, reading time and URLs are tuned for CJK text, not just English.
 
+## Design
+
+Chapter started as the design of my personal blog, [andywangtw.dev](https://andywangtw.dev), and was extracted into a theme so anyone can use it.
+
+**Layout**
+
+- Three columns from 1440px: author, categories and tags on the left (280px); the content in the middle; the chapter list on posts, or random posts, archive and RSS on list pages, on the right (320px). Below 1440px, list pages move the right column under the content, while posts hide the left column so the chapter list stays beside the text. Below 1024px the left column turns into a menu and a scrolling category bar, and the chapter list into a bar under the header.
+- The side columns sit flush against the screen edges and are separated from the content by hairlines, not cards.
+- Article text is capped at 720px (880px on screens from 1920px) for a comfortable line length in both English and CJK.
+- Post lists switch between one, two and three columns based on the width of the content column, using container queries rather than screen size.
+
+**Style**
+
+- **Light mode**: Apple-like neutral greys (`#1d1d1f` text on white and `#f5f5f7`) with one blue accent (`#0066cc`).
+- **Dark mode**: the Tokyo Night palette (`#1a1b26` background, `#c0caf5` text, `#7aa2f7` accent), the same palette as the code blocks, so code and prose feel like one page.
+- **Typography first**: large, tightly set headings; chapter numbers (`01`, `02`) are the main ornament; hairlines instead of cards and shadows. Body text uses a loose 1.9 line height that suits CJK.
+- **Glass only for navigation**: the sticky header and mobile bars are translucent; content surfaces are solid.
+
+All of this is expressed as design tokens in `src/styles/tokens/`, so it can be changed in one place (see [Customizing the design](#customizing-the-design)).
+
 ## Features
 
 - Numbered chapters with a sticky table of contents, current-chapter highlight, reading progress and a `3 / 6` counter
