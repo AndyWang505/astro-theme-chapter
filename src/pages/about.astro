@@ -1,0 +1,130 @@
+---
+import Layout from '../layouts/Layout.astro';
+import NavRail from '../components/rail/NavRail.astro';
+import HomeRightRail from '../components/rail/HomeRightRail.astro';
+import Icon from '../components/ui/Icon.astro';
+import { AUTHOR } from '../config/site';
+
+const links = (
+  [
+    { href: AUTHOR.links.github, label: 'GitHub', icon: 'github', external: true },
+    { href: AUTHOR.links.x, label: 'X', icon: 'x', external: true },
+    { href: AUTHOR.links.email, label: 'Email', icon: 'mail', external: false },
+    { href: AUTHOR.links.rss, label: 'RSS', icon: 'rss', external: false },
+  ] as const
+).filter((l) => l.href);
+
+// Replace with your own milestones, or delete the "About this blog" section.
+const history = [
+  { when: '2025', what: 'Started writing notes on the things I build and learn.' },
+  { when: '2026', what: 'Moved the blog to Astro with the Chapter theme.' },
+];
+---
+
+<Layout variant="list" current="about" title="About">
+  <NavRail slot="left" />
+  <article class="px-4 pb-14 lg:px-12">
+    <div class="mx-auto max-w-measure">
+      <header class="pt-6 lg:pt-12">
+        <div class="flex items-center gap-5">
+          <img
+            src={AUTHOR.avatar}
+            alt={`${AUTHOR.name} avatar`}
+            width="88"
+            height="88"
+            class="h-20 w-20 shrink-0 rounded-full object-cover lg:h-[88px] lg:w-[88px]"
+          />
+          <div class="min-w-0">
+            <h1 class="m-0 text-3xl font-bold leading-tight tracking-tight text-fg">{AUTHOR.name}</h1>
+            <p class="m-0 mt-1 text-base text-fg-muted">{AUTHOR.role}</p>
+          </div>
+        </div>
+        <ul class="m-0 mt-5 flex list-none flex-wrap gap-2 p-0">
+          {
+            links.map((l) => (
+              <li>
+                <a
+                  href={l.href}
+                  class="inline-flex h-9 items-center gap-2 rounded-full bg-bg-muted px-3.5 text-sm text-fg transition-colors duration-fast hover:text-accent"
+                  {...(l.external ? { target: '_blank', rel: 'noopener' } : {})}
+                >
+                  <Icon name={l.icon} size={15} />
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="m-0 mt-6 text-prose leading-relaxed text-fg-body">
+          {AUTHOR.bio} Edit <code>src/pages/about.astro</code> to tell readers who you are and what you write about.
+        </p>
+        <p class="m-0 mt-5 rounded-lg bg-bg-subtle px-5 py-4 text-base font-medium leading-relaxed text-fg">
+          A highlighted line for the one thing you want readers to remember.
+        </p>
+      </header>
+
+      <section class="mt-12 border-t border-line-muted pt-10">
+        <h2 class="m-0 mb-6 text-xl font-bold tracking-tight text-fg">About this blog</h2>
+        <ol class="history">
+          {
+            history.map((h) => (
+              <li class="stop">
+                <p class="when">{h.when}</p>
+                <p class="what">{h.what}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+    </div>
+  </article>
+  <HomeRightRail slot="right" />
+</Layout>
+
+<style>
+  /* Blog history: dots on a vertical line, matching the archive tree. */
+  .history {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .stop {
+    position: relative;
+    padding: 0 0 var(--space-7) var(--space-7);
+  }
+  .stop::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 14px;
+    bottom: -6px;
+    border-left: 1px solid var(--color-border-default);
+  }
+  .stop:last-child::before {
+    display: none;
+  }
+  .stop::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 11px;
+    height: 11px;
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-full);
+    background: var(--color-bg-default);
+  }
+  .when {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-fg-default);
+  }
+  .what {
+    margin: var(--space-2) 0 0;
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+    color: var(--color-fg-body);
+  }
+</style>
