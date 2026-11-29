@@ -275,7 +275,6 @@ export default function Search({ posts }: SearchProps) {
       <button
         type="button"
         onClick={openSearch}
-        aria-label={UI.search.open}
         aria-haspopup="dialog"
         className="hidden lg:flex h-control min-w-[200px] items-center gap-2 rounded-full bg-bg-muted px-3 text-sm text-fg-muted transition-colors duration-fast hover:text-fg"
       >

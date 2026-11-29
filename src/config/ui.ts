@@ -101,6 +101,8 @@ export const UI = {
     prev: '‹ Previous',
     next: 'Next ›',
     related: 'Related posts',
+    /** Accessible name of the # link that appears next to each heading. */
+    headingLink: 'Link to this section',
     seriesPart: (tag: string, n: number, total: number) => `${tag} series · Part ${n} of ${total}`,
   },
   archive: {

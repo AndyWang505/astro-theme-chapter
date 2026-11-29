@@ -36,7 +36,7 @@ const { post, series } = Astro.props;
               class:list={['flex gap-2.5 border-t border-line-muted py-2', p.slug === post.slug && 'font-semibold']}
               aria-current={p.slug === post.slug ? 'true' : undefined}
             >
-              <i class="not-italic tabular-nums text-fg-subtle">{padChapter(i + 1)}</i>
+              <i class="not-italic tabular-nums text-fg-muted">{padChapter(i + 1)}</i>
               {p.slug === post.slug ? (
                 <span class="text-fg">{p.title}</span>
               ) : (
