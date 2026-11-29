@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
 import react from "@astrojs/react";
 import remarkMath from "remark-math";
@@ -86,25 +87,33 @@ export default defineConfig({
   }), react()],
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      // Vite 8 minifies CSS with Lightning CSS, which keeps only the last of
+      // `-webkit-backdrop-filter` / `backdrop-filter`. esbuild keeps both.
+      cssMinify: 'esbuild',
+    },
   },
   markdown: {
     syntaxHighlight: false,
-    remarkPlugins: [
-      remarkMath,
-      remarkGfm,
-      [remarkToc, { heading: 'Table of Contents', maxDepth: 3 }],
-    ],
-    rehypePlugins: [
-      rehypeWrapTables,
-      rehypeSlug,
-      [rehypeAutolinkHeadings, {
-        behavior: 'append',
-        properties: {
-          class: 'heading-link',
-        },
-      }],
-      rehypeMathjax,
-    ],
+    // Astro 7 defaults to the Sätteri processor; the remark/rehype plugins below need unified().
+    processor: unified({
+      remarkPlugins: [
+        remarkMath,
+        remarkGfm,
+        [remarkToc, { heading: 'Table of Contents', maxDepth: 3 }],
+      ],
+      rehypePlugins: [
+        rehypeWrapTables,
+        rehypeSlug,
+        [rehypeAutolinkHeadings, {
+          behavior: 'append',
+          properties: {
+            class: 'heading-link',
+          },
+        }],
+        rehypeMathjax,
+      ],
+    }),
   },
   base: '',
   redirects: {
