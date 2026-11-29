@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import react from "@astrojs/react";
 import remarkMath from "remark-math";
 import rehypeMathjax from "rehype-mathjax"
-import tailwind from "@astrojs/tailwind";
+import tailwindcss from "@tailwindcss/vite";
 import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import remarkToc from 'remark-toc';
@@ -83,7 +83,10 @@ export default defineConfig({
     changefreq: 'weekly',
     priority: 0.7,
     entryLimit: 10000,
-  }), react(), tailwind()],
+  }), react()],
+  vite: {
+    plugins: [tailwindcss()],
+  },
   markdown: {
     syntaxHighlight: false,
     remarkPlugins: [

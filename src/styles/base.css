@@ -1,8 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Playball&family=Satisfy&display=swap');
 
-svg {
-  display: inline-block;
+@layer base {
+  svg {
+    display: inline-block;
+  }
 }
 
 /* ExpressiveCode code block optimization */

@@ -1,4 +1,3 @@
-import containerQueries from '@tailwindcss/container-queries';
 import { tokenTheme } from './src/styles/tokens/tailwind-theme.mjs';
 
 /** @type {import('tailwindcss').Config} */
@@ -21,7 +20,4 @@ export default {
       ...tokenTheme,
     },
 	},
-	plugins: [
-    containerQueries,
-  ],
 }
