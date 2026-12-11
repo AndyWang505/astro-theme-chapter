@@ -64,6 +64,15 @@ export const BANNER_CONFIG = {
 
 The banner is wide and short (from 2:1 on phones to 4.5:1 on large screens), so most of the image is cropped away. `position` is a CSS `background-position` that picks which part stays. Use the same image for both modes if you only have one.
 
+The banner image for the current mode is preloaded, so it starts downloading as soon as the page does. On phones, a full-size banner is more than the screen needs: add `srcSmall` with a copy about 1200px wide and it is used below 640px instead.
+
+```ts title="src/config/banner.ts"
+light: {
+  src: '/banner/light.webp',
+  srcSmall: '/banner/light-1200.webp',
+},
+```
+
 `credit` adds a small attribution pill in the corner. If you did not make the image, credit the artist and make sure the licence allows you to use it.
 
 ## The social card

@@ -16,9 +16,10 @@ import { UI } from '../config/ui';
 const posts = await getSortedPosts();
 const [lead, ...rest] = posts;
 const series = lead ? await getSeriesOf(lead) : undefined;
+const hasBanner = Boolean(BANNER_CONFIG.light.src || BANNER_CONFIG.dark.src);
 ---
 
-<Layout variant="home" current="home">
+<Layout variant="home" current="home" preloadImage={hasBanner ? BANNER_CONFIG : undefined}>
   <NavRail slot="left" mobileAuthor mobileCategories />
   <h1 class="sr-only">{SITE_TITLE}</h1>
   <HomeHero light={BANNER_CONFIG.light} dark={BANNER_CONFIG.dark} />
